@@ -1,0 +1,99 @@
+<div class="cover-page">
+    <!-- Hero Section -->
+    <div class="cover-hero">
+        <div class="hero-image-wrapper">
+            <img [src]="profile.heroImage" [alt]="profile.name + ' photo'" class="hero-image" />
+            <div class="hero-image-border"></div>
+        </div>
+
+        <div class="hero-content">
+            <p class="hero-subtitle font-sans text-muted">Pure joy, morning light.</p>
+            <h1 class="hero-chapter">Chapter {{ profile.currentChapter }}: {{ profile.chapterTitle }}</h1>
+            <blockquote class="hero-quote">
+                "{{ profile.chapterQuote }}"
+            </blockquote>
+
+            <!-- Quick Stats Card -->
+            <div class="stats-card card">
+                <h3 class="stats-title font-sans">Vital Stats</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label font-sans text-muted">Age</span>
+                        <span class="stat-value font-script">{{ ageString }}</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label font-sans text-muted">Weight</span>
+                        <span class="stat-value font-script">{{ profile.latestWeight }}kg</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label font-sans text-muted">Height</span>
+                        <span class="stat-value font-script">{{ profile.latestHeight }}cm</span>
+                    </div>
+                </div>
+                @if (latestMemory && latestMemory.isMilestone) {
+                <div class="stats-milestone">
+                    <span class="material-icons-outlined"
+                        style="color: var(--color-gold); font-size: 16px;">stars</span>
+                    <span class="font-script" style="color: var(--color-primary);">{{ latestMemory.title }}</span>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Navigation Ribbons -->
+    <div class="cover-ribbons">
+        <a routerLink="/chronicle" class="ribbon-link card">
+            <span class="material-icons-outlined ribbon-icon">book_2</span>
+            <div class="ribbon-text">
+                <span class="ribbon-title">The Chronicle</span>
+                <span class="ribbon-sub font-sans text-muted">Browse Timeline</span>
+            </div>
+            <span class="material-icons-outlined ribbon-arrow">arrow_forward_ios</span>
+        </a>
+        <a routerLink="/growth" class="ribbon-link card">
+            <span class="material-icons-outlined ribbon-icon">straighten</span>
+            <div class="ribbon-text">
+                <span class="ribbon-title">Growth Chart</span>
+                <span class="ribbon-sub font-sans text-muted">Measurements</span>
+            </div>
+            <span class="material-icons-outlined ribbon-arrow">arrow_forward_ios</span>
+        </a>
+        <a routerLink="/milestones" class="ribbon-link card">
+            <span class="material-icons-outlined ribbon-icon">photo_library</span>
+            <div class="ribbon-text">
+                <span class="ribbon-title">Milestone Gallery</span>
+                <span class="ribbon-sub font-sans text-muted">Achievements</span>
+            </div>
+            <span class="material-icons-outlined ribbon-arrow">arrow_forward_ios</span>
+        </a>
+    </div>
+
+    <!-- Recent Entries -->
+    <section class="recent-section">
+        <h2 class="section-title">Recent Entries</h2>
+        <div class="recent-grid">
+            @for (memory of recentMemories; track memory.id) {
+            <div class="recent-card card">
+                @if (memory.photos.length > 0) {
+                <div class="recent-photo-wrapper">
+                    <img [src]="memory.photos[0]" [alt]="memory.title" class="recent-photo" />
+                </div>
+                }
+                <div class="recent-info">
+                    <span class="recent-date font-sans text-muted">
+                        {{ memory.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) }}
+                    </span>
+                    <h4 class="recent-title">{{ memory.title }}</h4>
+                    @if (memory.isMilestone) {
+                    <span class="milestone-badge">
+                        <span class="material-icons-outlined" style="font-size: 14px;">stars</span>
+                        Milestone
+                    </span>
+                    }
+                </div>
+            </div>
+            }
+        </div>
+    </section>
+</div>

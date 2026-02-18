@@ -1,0 +1,58 @@
+<div class="chronicle-page">
+    <header class="chronicle-header">
+        <h1>The Chronicle</h1>
+        <p class="chronicle-sub font-sans text-muted">Where our greatest adventure started...</p>
+    </header>
+
+    @for (chapter of chapters; track chapter.title) {
+    <section class="chapter-section">
+        <h2 class="chapter-heading">{{ chapter.title }}</h2>
+
+        <div class="timeline">
+            @for (memory of chapter.memories; track memory.id) {
+            <article class="timeline-entry">
+                <!-- Date Marker -->
+                <div class="timeline-marker">
+                    <div class="marker-dot"></div>
+                    <span class="marker-date font-sans">
+                        {{ memory.date | date:'MMM dd' }}
+                    </span>
+                </div>
+
+                <!-- Entry Content -->
+                <div class="entry-content card">
+                    <div class="entry-header">
+                        <h3 class="entry-title">
+                            @if (memory.isMilestone) {
+                            <span class="milestone-icon material-icons-outlined">stars</span>
+                            }
+                            {{ memory.title }}
+                        </h3>
+                    </div>
+
+                    @if (memory.photos.length > 0) {
+                    <div class="entry-photos">
+                        @for (photo of memory.photos; track photo) {
+                        <div class="photo-frame">
+                            <img [src]="photo" [alt]="memory.title" class="entry-photo" />
+                        </div>
+                        }
+                    </div>
+                    }
+
+                    <div class="entry-body">
+                        <p class="first-paragraph">
+                            <span class="drop-cap">{{ getFirstLetter(memory.body) }}</span>{{
+                            getRestOfFirstParagraph(memory.body) }}
+                        </p>
+                        @for (para of getRemainingParagraphs(memory.body); track $index) {
+                        <p>{{ para }}</p>
+                        }
+                    </div>
+                </div>
+            </article>
+            }
+        </div>
+    </section>
+    }
+</div>

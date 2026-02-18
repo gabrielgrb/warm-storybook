@@ -1,0 +1,76 @@
+<div class="growth-page">
+    <header class="growth-header">
+        <div>
+            <h1>Growth Record</h1>
+            <p class="growth-sub font-sans text-muted">Tracking physical milestones & tiny triumphs</p>
+        </div>
+        <button class="btn-ghost" (click)="toggleForm()">
+            <span class="material-icons-outlined" style="font-size:16px">add</span>
+            Log New
+        </button>
+    </header>
+
+    <!-- Add Measurement Form -->
+    @if (showForm) {
+    <div class="add-form card">
+        <h3 class="form-title font-sans">New Measurement</h3>
+        <div class="form-grid">
+            <div class="form-field">
+                <label class="field-label font-sans text-muted">Date</label>
+                <input type="date" [(ngModel)]="newDate" class="field-input font-sans" />
+            </div>
+            <div class="form-field">
+                <label class="field-label font-sans text-muted">Weight (kg)</label>
+                <input type="number" [(ngModel)]="newWeight" step="0.1" placeholder="0.0"
+                    class="field-input font-sans" />
+            </div>
+            <div class="form-field">
+                <label class="field-label font-sans text-muted">Height (cm)</label>
+                <input type="number" [(ngModel)]="newHeight" step="0.5" placeholder="0" class="field-input font-sans" />
+            </div>
+            <div class="form-field">
+                <label class="field-label font-sans text-muted">Notes</label>
+                <input type="text" [(ngModel)]="newNotes" placeholder="e.g. 7 month checkup"
+                    class="field-input font-sans" />
+            </div>
+        </div>
+        <div class="form-actions">
+            <button class="btn-ghost" (click)="toggleForm()">Cancel</button>
+            <button class="btn-primary" (click)="addMeasurement()">Save</button>
+        </div>
+    </div>
+    }
+
+    <!-- Chart Card -->
+    <div class="chart-card card">
+        <h3 class="chart-title">Weight (kg) vs Age</h3>
+        <div class="chart-wrapper">
+            <canvas #chartCanvas class="growth-canvas"></canvas>
+        </div>
+    </div>
+
+    <!-- Measurement Log -->
+    <div class="log-card card">
+        <h3 class="log-title">Measurement Log</h3>
+        <p class="log-quote font-script text-muted">"They grow up so fast, don't they?"</p>
+
+        <div class="log-table">
+            <div class="log-header font-sans">
+                <span>Date</span>
+                <span>Weight</span>
+                <span>Height</span>
+                <span>Head</span>
+                <span>Notes</span>
+            </div>
+            @for (m of measurements; track m.id) {
+            <div class="log-row">
+                <span class="font-sans text-muted">{{ m.date | date:'MMM dd, yyyy' }}</span>
+                <span class="font-script log-value">{{ m.weightKg }}kg</span>
+                <span class="font-script log-value">{{ m.heightCm }}cm</span>
+                <span class="font-script log-value">{{ m.headCm ? m.headCm + 'cm' : '—' }}</span>
+                <span class="font-sans text-muted log-notes">{{ m.notes || '—' }}</span>
+            </div>
+            }
+        </div>
+    </div>
+</div>

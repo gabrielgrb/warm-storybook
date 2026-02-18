@@ -1,0 +1,50 @@
+<div class="milestones-page">
+    <header class="milestones-header">
+        <h1>Milestone Gallery</h1>
+        <p class="milestones-sub font-sans text-muted">A collection of firsts and major achievements.</p>
+    </header>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+        @for (filter of filters; track filter.key) {
+        <button class="filter-btn font-sans" [class.active]="activeFilter === filter.key"
+            (click)="setFilter(filter.key)">
+            {{ filter.label }}
+        </button>
+        }
+    </div>
+
+    <!-- Polaroid Grid -->
+    <div class="polaroid-grid">
+        @for (milestone of milestones; track milestone.id) {
+        <div class="polaroid-card-wrapper" [class.flipped]="isFlipped(milestone.id)" (click)="toggleFlip(milestone.id)">
+            <div class="polaroid-card">
+                <!-- Front -->
+                <div class="polaroid-front">
+                    <div class="polaroid-image-wrapper">
+                        <img [src]="milestone.imageUrl" [alt]="milestone.name" class="polaroid-image" />
+                    </div>
+                    <div class="polaroid-chin">
+                        <span class="polaroid-name font-script">{{ milestone.name }}</span>
+                        <span class="polaroid-date font-sans text-muted">
+                            {{ milestone.date | date:'MMM dd, yyyy' }}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Back -->
+                <div class="polaroid-back">
+                    <div class="back-content">
+                        <h3 class="back-title">{{ milestone.name }}</h3>
+                        <span class="back-category font-sans">{{ milestone.category }}</span>
+                        <p class="back-description">{{ milestone.description }}</p>
+                        <span class="back-date font-sans text-muted">
+                            {{ milestone.date | date:'MMMM dd, yyyy' }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+</div>

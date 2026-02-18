@@ -1,0 +1,89 @@
+<div class="new-memory-page">
+    <header class="page-header">
+        <a (click)="discard()" class="back-link">
+            <span class="material-icons-outlined">arrow_back</span>
+            Back to Cover
+        </a>
+        <div class="header-actions">
+            <button class="btn-ghost" (click)="discard()">Discard</button>
+            <button class="btn-primary" (click)="save()">
+                <span class="material-icons-outlined" style="font-size:16px">save</span>
+                Save to Chronicle
+            </button>
+        </div>
+    </header>
+
+    <div class="editor-layout">
+        <!-- Left: Editor -->
+        <div class="editor-panel">
+            <h2 class="section-label font-sans text-muted">New Entry</h2>
+
+            <!-- Date Picker -->
+            <div class="date-field">
+                <span class="material-icons-outlined date-icon">calendar_today</span>
+                <input type="date" [(ngModel)]="date" class="date-input font-sans" />
+            </div>
+
+            <!-- Title -->
+            <input type="text" [(ngModel)]="title" placeholder="Give this moment a name..." class="title-input" />
+
+            <!-- Body -->
+            <textarea [(ngModel)]="body" placeholder="Tell the story... What happened? How did it feel?"
+                class="body-input" rows="12"></textarea>
+
+            <!-- Milestone Toggle -->
+            <div class="milestone-toggle">
+                <label class="toggle-wrapper">
+                    <input type="checkbox" [(ngModel)]="isMilestone" class="toggle-input" />
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">Mark as Milestone</span>
+                </label>
+
+                @if (isMilestone) {
+                <div class="category-select">
+                    <label class="font-sans text-muted"
+                        style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">Category</label>
+                    <select [(ngModel)]="milestoneCategory" class="category-dropdown font-sans">
+                        <option value="motor">Motor</option>
+                        <option value="language">Language</option>
+                        <option value="physical">Physical</option>
+                        <option value="social">Social</option>
+                    </select>
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- Right: Media Upload -->
+        <div class="upload-panel">
+            <h2 class="section-label font-sans text-muted">Add Photos or Video</h2>
+
+            <div class="dropzone" (drop)="onFilesDrop($event)" (dragover)="onDragOver($event)"
+                (click)="fileInput.click()">
+                <span class="material-icons-outlined dropzone-icon">add_photo_alternate</span>
+                <span class="dropzone-text">Drag & drop or click to upload</span>
+                <input #fileInput type="file" accept="image/*" multiple (change)="onFilesSelect($event)"
+                    style="display: none" />
+            </div>
+
+            @if (previewPhotos.length > 0) {
+            <div class="preview-section">
+                <h3 class="font-sans text-muted"
+                    style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">
+                    On The Desk ({{ previewPhotos.length }})
+                </h3>
+                <div class="preview-grid">
+                    @for (photo of previewPhotos; track $index) {
+                    <div class="polaroid-preview" [style.transform]="'rotate(' + photo.rotation + 'deg)'">
+                        <img [src]="photo.url" alt="Uploaded photo" class="polaroid-img" />
+                        <button class="polaroid-remove" (click)="removePhoto($index)">
+                            <span class="material-icons-outlined" style="font-size: 14px">close</span>
+                        </button>
+                    </div>
+                    }
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>

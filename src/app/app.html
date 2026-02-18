@@ -1,0 +1,32 @@
+<div class="app-layout">
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon material-icons-outlined">auto_stories</span>
+      <h1 class="brand-title">Warm<br>Storybook</h1>
+    </div>
+
+    <ul class="nav-list">
+      @for (item of navItems; track item.path) {
+      <li class="nav-item">
+        <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+          class="nav-link">
+          <span class="material-icons-outlined">{{ item.icon }}</span>
+          <span class="nav-label">{{ item.label }}</span>
+          <span class="material-icons-outlined nav-arrow">arrow_forward_ios</span>
+        </a>
+      </li>
+      }
+    </ul>
+
+    <a routerLink="/new-memory" class="fab-write">
+      <span class="material-icons-outlined">edit</span>
+      <span>Write Entry</span>
+    </a>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
